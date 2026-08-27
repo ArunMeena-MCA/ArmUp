@@ -6,12 +6,41 @@ html {
   scroll-behavior: smooth;
 }
 
+:root {
+  --color-base: 7 11 18;
+  --color-panel: 15 22 32;
+  --color-panel-2: 19 28 41;
+  --color-line: 29 39 52;
+  --color-ink: 231 236 245;
+  --color-ink-muted: 137 150 172;
+  --color-ink-faint: 92 107 130;
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  --color-base: 239 244 242;
+  --color-panel: 255 255 255;
+  --color-panel-2: 228 237 234;
+  --color-line: 198 213 208;
+  --color-ink: 20 35 34;
+  --color-ink-muted: 72 96 91;
+  --color-ink-faint: 105 127 121;
+  color-scheme: light;
+}
+
 body {
   @apply bg-base text-ink font-body antialiased;
   background-image:
     radial-gradient(circle at 15% 10%, rgba(53, 240, 201, 0.06), transparent 35%),
     radial-gradient(circle at 85% 0%, rgba(124, 92, 255, 0.08), transparent 40%);
   background-attachment: fixed;
+  transition: background-color 300ms ease, color 300ms ease;
+}
+
+:root[data-theme="light"] body {
+  background-image:
+    radial-gradient(circle at 15% 10%, rgba(31, 143, 118, 0.1), transparent 35%),
+    radial-gradient(circle at 85% 0%, rgba(53, 240, 201, 0.12), transparent 40%);
 }
 
 ::selection {
@@ -69,7 +98,12 @@ select:focus-visible {
 }
 
 .card-surface {
-  @apply bg-base-panel border border-base-line rounded-xl;
+  @apply bg-base-panel/70 border border-base-line rounded-xl backdrop-blur-xl;
+  box-shadow: 0 18px 50px -35px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+:root[data-theme="light"] .card-surface {
+  box-shadow: 0 18px 50px -35px rgba(20, 65, 56, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.8);
 }
 
 .btn-primary {

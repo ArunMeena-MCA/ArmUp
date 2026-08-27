@@ -5,15 +5,15 @@ export default {
     extend: {
       colors: {
         base: {
-          DEFAULT: "#070B12", // page background - near-black navy
-          panel: "#0F1620", // raised card background
-          panel2: "#131C29", // secondary raised surface
-          line: "#1D2734", // hairline borders/dividers
+          DEFAULT: "rgb(var(--color-base) / <alpha-value>)",
+          panel: "rgb(var(--color-panel) / <alpha-value>)",
+          panel2: "rgb(var(--color-panel-2) / <alpha-value>)",
+          line: "rgb(var(--color-line) / <alpha-value>)",
         },
         ink: {
-          DEFAULT: "#E7ECF5", // primary text
-          muted: "#8996AC", // secondary text
-          faint: "#5C6B82", // tertiary/disabled text
+          DEFAULT: "rgb(var(--color-ink) / <alpha-value>)",
+          muted: "rgb(var(--color-ink-muted) / <alpha-value>)",
+          faint: "rgb(var(--color-ink-faint) / <alpha-value>)",
         },
         signal: {
           DEFAULT: "#35F0C9", // primary accent - electric teal/mint

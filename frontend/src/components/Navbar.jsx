@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { HiMenu, HiX } from "react-icons/hi";
+import { HiMenu, HiMoon, HiSun, HiX } from "react-icons/hi";
 import { brand } from "../data/content";
 
 const NAV_LINKS = [
@@ -11,7 +11,7 @@ const NAV_LINKS = [
   { href: "#faq", label: "FAQ" },
 ];
 
-export default function Navbar() {
+export default function Navbar({ theme, onThemeChange }) {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -44,21 +44,46 @@ export default function Navbar() {
           ))}
         </div>
 
-        <a href="#contact" className="hidden md:inline-flex btn-primary !py-2 !px-5 text-sm">
-          Start a Project
-        </a>
+        <div className="flex items-center gap-2">
+          <div className="flex items-center rounded-lg border border-base-line bg-base-panel/60 p-1 backdrop-blur-md" aria-label="Choose theme">
+            <button
+              type="button"
+              onClick={() => onThemeChange("light")}
+              className={`h-8 w-8 rounded-md flex items-center justify-center transition-colors ${theme === "light" ? "bg-signal text-[#04120E]" : "text-ink-muted hover:text-signal"}`}
+              aria-label="Use light theme"
+              aria-pressed={theme === "light"}
+              title="Light theme"
+            >
+              <HiSun aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              onClick={() => onThemeChange("dark")}
+              className={`h-8 w-8 rounded-md flex items-center justify-center transition-colors ${theme === "dark" ? "bg-signal text-[#04120E]" : "text-ink-muted hover:text-signal"}`}
+              aria-label="Use dark theme"
+              aria-pressed={theme === "dark"}
+              title="Dark theme"
+            >
+              <HiMoon aria-hidden="true" />
+            </button>
+          </div>
 
-        <button
-          className="md:hidden text-ink text-2xl"
-          onClick={() => setMenuOpen((v) => !v)}
-          aria-label={menuOpen ? "Close menu" : "Open menu"}
-        >
-          {menuOpen ? <HiX /> : <HiMenu />}
-        </button>
+          <a href="#contact" className="hidden md:inline-flex btn-primary !py-2 !px-5 text-sm">
+            Start a Project
+          </a>
+
+          <button
+            className="md:hidden text-ink text-2xl p-1"
+            onClick={() => setMenuOpen((v) => !v)}
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
+          >
+            {menuOpen ? <HiX /> : <HiMenu />}
+          </button>
+        </div>
       </nav>
 
       {menuOpen && (
-        <div className="md:hidden bg-base border-t border-base-line px-6 py-4 flex flex-col gap-4">
+        <div className="md:hidden bg-base/95 backdrop-blur-xl border-t border-base-line px-6 py-4 flex flex-col gap-4">
           {NAV_LINKS.map((link) => (
             <a
               key={link.href}
