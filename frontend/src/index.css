@@ -1,0 +1,81 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-base text-ink font-body antialiased;
+  background-image:
+    radial-gradient(circle at 15% 10%, rgba(53, 240, 201, 0.06), transparent 35%),
+    radial-gradient(circle at 85% 0%, rgba(124, 92, 255, 0.08), transparent 40%);
+  background-attachment: fixed;
+}
+
+::selection {
+  background: #35f0c9;
+  color: #070b12;
+}
+
+/* Visible keyboard focus for accessibility */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid #35f0c9;
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #070b12;
+}
+::-webkit-scrollbar-thumb {
+  background: #1d2734;
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #35f0c9;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Reusable utility classes */
+.section-eyebrow {
+  @apply font-semibold text-xs uppercase tracking-[0.2em] text-signal;
+}
+
+.section-heading {
+  @apply font-display text-3xl sm:text-4xl font-semibold text-ink mt-3;
+}
+
+.section-sub {
+  @apply text-ink-muted mt-4 max-w-2xl leading-relaxed;
+}
+
+.card-surface {
+  @apply bg-base-panel border border-base-line rounded-xl;
+}
+
+.btn-primary {
+  @apply inline-flex items-center justify-center gap-2 rounded-lg bg-signal px-6 py-3 font-semibold text-base tracking-tight text-[#04120E] transition-transform duration-200 hover:scale-[1.03] hover:shadow-[0_0_30px_-5px_rgba(53,240,201,0.6)] active:scale-[0.98];
+}
+
+.btn-secondary {
+  @apply inline-flex items-center justify-center gap-2 rounded-lg border border-base-line bg-base-panel px-6 py-3 font-semibold text-ink transition-colors duration-200 hover:border-signal hover:text-signal;
+}
