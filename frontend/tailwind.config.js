@@ -1,57 +1,29 @@
+const token = (name) => `rgb(var(--c-${name}) / <alpha-value>)`;
+
 /** @type {import('tailwindcss').Config} */
 export default {
   content: ["./index.html", "./src/**/*.{js,jsx}"],
   theme: {
     extend: {
+      // Every colour is a CSS variable defined per theme in src/index.css
       colors: {
-        base: {
-          DEFAULT: "rgb(var(--color-base) / <alpha-value>)",
-          panel: "rgb(var(--color-panel) / <alpha-value>)",
-          panel2: "rgb(var(--color-panel-2) / <alpha-value>)",
-          line: "rgb(var(--color-line) / <alpha-value>)",
-        },
-        ink: {
-          DEFAULT: "rgb(var(--color-ink) / <alpha-value>)",
-          muted: "rgb(var(--color-ink-muted) / <alpha-value>)",
-          faint: "rgb(var(--color-ink-faint) / <alpha-value>)",
-        },
-        signal: {
-          DEFAULT: "#35F0C9", // primary accent - electric teal/mint
-          dim: "#1F8F76",
-          glow: "#7FFFE0",
-        },
-        volt: {
-          DEFAULT: "#7C5CFF", // secondary accent - violet, used sparingly
-          dim: "#5A3FD1",
-        },
+        void: token("void"),
+        ink: token("ink"),
+        muted: token("muted"),
+        sky: token("sky"),
+        violet: token("violet"),
+        pink: token("pink"),
+        mint: token("mint"),
+        amber: token("amber"),
+        danger: token("danger"),
+        line: "rgb(var(--c-line) / var(--line-alpha))",
       },
       fontFamily: {
-        display: ["Space Grotesk", "sans-serif"],
-        body: ["Inter", "sans-serif"],
-        mono: ["JetBrains Mono", "monospace"],
+        sans: ["Geist Variable", "system-ui", "sans-serif"],
+        mono: ["Geist Mono Variable", "ui-monospace", "monospace"],
       },
-      backgroundImage: {
-        "grid-pattern":
-          "linear-gradient(to right, #1D2734 1px, transparent 1px), linear-gradient(to bottom, #1D2734 1px, transparent 1px)",
-      },
-      keyframes: {
-        pulseSlow: {
-          "0%, 100%": { opacity: 0.4 },
-          "50%": { opacity: 1 },
-        },
-        dash: {
-          to: { strokeDashoffset: "0" },
-        },
-        blink: {
-          "0%, 100%": { opacity: 1 },
-          "50%": { opacity: 0 },
-        },
-      },
-      animation: {
-        pulseSlow: "pulseSlow 3s ease-in-out infinite",
-        dash: "dash 2s linear forwards",
-        blink: "blink 1s step-end infinite",
-      },
+      borderRadius: { panel: "24px" },
+      transitionTimingFunction: { aurora: "cubic-bezier(0.22, 1, 0.36, 1)" },
     },
   },
   plugins: [],

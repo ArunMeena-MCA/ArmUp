@@ -1,66 +1,46 @@
-import { motion } from "framer-motion";
 import {
   HiOutlineChatAlt2,
-  HiOutlineGlobeAlt,
-  HiOutlineTemplate,
-  HiOutlineDeviceMobile,
   HiOutlineCog,
+  HiOutlineDeviceMobile,
+  HiOutlineGlobeAlt,
   HiOutlineSparkles,
+  HiOutlineTemplate,
 } from "react-icons/hi";
 import { services } from "../data/content";
+import GlassCard from "./GlassCard";
+import SectionHeading from "./SectionHeading";
 
-const ICONS = {
-  "ai-chatbots": HiOutlineChatAlt2,
-  "web-apps": HiOutlineGlobeAlt,
-  crm: HiOutlineTemplate,
-  android: HiOutlineDeviceMobile,
-  automation: HiOutlineCog,
-  "ai-solutions": HiOutlineSparkles,
+const LOOK = {
+  "ai-chatbots": { icon: HiOutlineChatAlt2, accent: "violet" },
+  "web-apps": { icon: HiOutlineGlobeAlt, accent: "sky" },
+  crm: { icon: HiOutlineTemplate, accent: "pink" },
+  android: { icon: HiOutlineDeviceMobile, accent: "mint" },
+  automation: { icon: HiOutlineCog, accent: "amber" },
 };
+const DEFAULT_LOOK = { icon: HiOutlineSparkles, accent: "violet" };
 
 export default function Services() {
   return (
-    <section id="services" className="py-24 border-t border-base-line">
-      <div className="max-w-7xl mx-auto px-6">
-        <p className="section-eyebrow">Services</p>
-        <h2 className="section-heading">What we build</h2>
-        <p className="section-sub">
-          Six ways we typically help businesses move faster — often combined into a single
-          project.
-        </p>
+    <section id="services" className="section">
+      <div className="shell">
+        <SectionHeading title="What we build">
+          Each one stands alone, and most projects combine a few of them.
+        </SectionHeading>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-12">
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {services.map((service, i) => {
-            const Icon = ICONS[service.id] || HiOutlineSparkles;
+            const { icon: Icon, accent } = LOOK[service.id] || DEFAULT_LOOK;
             return (
-              <motion.div
-                key={service.id}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-60px" }}
-                transition={{ duration: 0.4, delay: (i % 3) * 0.08 }}
-                className="card-surface p-6 hover:border-signal/50 transition-colors group"
-              >
-                <div className="w-11 h-11 rounded-lg bg-base-panel2 border border-base-line flex items-center justify-center text-signal text-xl group-hover:bg-signal group-hover:text-[#04120E] transition-colors">
-                  <Icon />
-                </div>
-                <h3 className="font-display text-lg font-semibold text-ink mt-5">
-                  {service.title}
-                </h3>
-                <p className="text-ink-muted text-sm mt-2 leading-relaxed">
-                  {service.description}
-                </p>
-                <div className="flex flex-wrap gap-2 mt-4">
+              <GlassCard key={service.id} delay={(i % 3) * 0.08} className="flex flex-col p-7">
+                <Icon className="text-3xl" style={{ color: `rgb(var(--c-${accent}))` }} aria-hidden="true" />
+                <h3 className="mt-5 text-xl font-semibold tracking-tight">{service.title}</h3>
+                <p className="mb-6 mt-2.5 leading-relaxed text-muted">{service.description}</p>
+                <ul className="mt-auto flex flex-wrap gap-2">
                   {service.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="font-mono text-[10px] uppercase tracking-wide px-2 py-1 rounded bg-base-panel2 text-ink-faint border border-base-line"
-                    >
-                      {tag}
-                    </span>
+                    <li key={tag} className="tag">{tag}</li>
                   ))}
-                </div>
-              </motion.div>
+                </ul>
+              </GlassCard>
             );
           })}
         </div>

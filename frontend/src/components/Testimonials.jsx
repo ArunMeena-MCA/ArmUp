@@ -1,26 +1,21 @@
-import { HiOutlineChatAlt } from "react-icons/hi";
-import { testimonials } from "../data/content";
+import GlassCard from "./GlassCard";
+import SectionHeading from "./SectionHeading";
 
-export default function Testimonials() {
+export default function Testimonials({ testimonials }) {
+  if (testimonials.length === 0) return null;
   return (
-    <section className="py-24 border-t border-base-line">
-      <div className="max-w-7xl mx-auto px-6">
-      {testimonials.map((t) => (
-        <div>
-        <p className="section-eyebrow">Client Feedback</p>
-        <h2 className="section-heading">What clients say</h2>
-
-        <div className="grid sm:grid-cols-2 gap-6 mt-12">
-            <div key={t.id} className="card-surface p-7">
-              <HiOutlineChatAlt className="text-signal text-2xl" />
-              <p className="text-ink mt-4 leading-relaxed">&ldquo;{t.quote}&rdquo;</p>
-              <p className="font-mono text-xs text-ink-muted mt-4">
-                {t.name} <span className="text-ink-faint">— {t.role}</span>
-              </p>
-            </div>
+    <section id="testimonials" className="section">
+      <div className="shell">
+        <SectionHeading title="What clients say" />
+        <div className="grid gap-5 md:grid-cols-2">
+          {testimonials.map((item, i) => (
+            <GlassCard key={item.id} delay={(i % 2) * 0.08} className="p-7 sm:p-8">
+              <blockquote className="text-lg leading-relaxed">&ldquo;{item.quote}&rdquo;</blockquote>
+              <p className="mt-5 font-medium">{item.name}</p>
+              {item.role && <p className="text-muted">{item.role}</p>}
+            </GlassCard>
+          ))}
         </div>
-      </div>
-      ))}
       </div>
     </section>
   );

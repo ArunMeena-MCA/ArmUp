@@ -14,7 +14,7 @@ backend/.env.*
 !backend/.env.example
 
 # Backend runtime data
-backend/data/leads.json
+backend/data/
 
 # Logs and debug output
 *.log

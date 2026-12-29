@@ -1,16 +1,28 @@
+import { AnimatePresence, motion } from "framer-motion";
 import { FaWhatsapp } from "react-icons/fa";
 import { brand } from "../data/content";
+import { EASE } from "./motion";
 
-export default function WhatsAppButton() {
+// Hidden on the hero and contact sections, which already show the WhatsApp link
+export default function WhatsAppButton({ active }) {
+  const visible = active !== "top" && active !== "contact";
   return (
-    <a
-      href={brand.whatsapp}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label="Chat with us on WhatsApp"
-      className="fixed bottom-6 right-6 z-40 w-14 h-14 rounded-full bg-signal text-[#04120E] flex items-center justify-center text-2xl shadow-[0_0_25px_-5px_rgba(53,240,201,0.7)] hover:scale-110 transition-transform"
-    >
-      <FaWhatsapp />
-    </a>
+    <AnimatePresence>
+      {visible && (
+        <motion.a
+          href={brand.whatsapp}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Chat with us on WhatsApp"
+          initial={{ opacity: 0, scale: 0.8 }}
+          animate={{ opacity: 1, scale: 1 }}
+          exit={{ opacity: 0, scale: 0.8 }}
+          transition={{ duration: 0.3, ease: EASE }}
+          className="glass-dense fixed bottom-5 right-5 z-40 flex h-14 w-14 items-center justify-center rounded-full text-[28px] text-[rgb(var(--c-whatsapp))]"
+        >
+          <FaWhatsapp />
+        </motion.a>
+      )}
+    </AnimatePresence>
   );
 }

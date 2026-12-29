@@ -1,12 +1,15 @@
-import { useEffect, useState } from "react";
+import { MotionConfig } from "framer-motion";
+import { useActiveSection } from "./hooks/useActiveSection";
+import { useSiteContent } from "./hooks/useSiteContent";
+import { useTheme } from "./hooks/useTheme";
+import AuroraBackground from "./components/AuroraBackground";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import About from "./components/About";
 import Services from "./components/Services";
-import WhyUs from "./components/WhyUs";
+import Process from "./components/Process";
 import Team from "./components/Team";
 import TechStack from "./components/TechStack";
-import Portfolio from "./components/Portfolio";
 import Partners from "./components/Partners";
 import Testimonials from "./components/Testimonials";
 import FAQ from "./components/FAQ";
@@ -15,34 +18,31 @@ import Footer from "./components/Footer";
 import WhatsAppButton from "./components/WhatsAppButton";
 
 export default function App() {
-  const [theme, setTheme] = useState(() => {
-    if (typeof window === "undefined") return "dark";
-    return localStorage.getItem("portfolio-theme") || "dark";
-  });
-
-  useEffect(() => {
-    document.documentElement.dataset.theme = theme;
-    localStorage.setItem("portfolio-theme", theme);
-  }, [theme]);
+  const [theme, toggleTheme] = useTheme();
+  const { members, partners, testimonials } = useSiteContent();
+  const active = useActiveSection(partners.length + testimonials.length);
 
   return (
-    <div id="top" className="min-h-screen">
-      <Navbar theme={theme} onThemeChange={setTheme} />
-      <main>
+    <MotionConfig reducedMotion="user">
+      <a href="#main" className="btn btn-primary fixed left-4 top-4 z-[60] -translate-y-24 focus:translate-y-0">
+        Skip to content
+      </a>
+      <AuroraBackground />
+      <Navbar theme={theme} onToggleTheme={toggleTheme} active={active} />
+      <main id="main" tabIndex={-1} className="outline-none">
         <Hero />
         <About />
         <Services />
-        <WhyUs />
-        <Team />
+        <Process />
+        <Team members={members} />
         <TechStack />
-        <Portfolio />
-        <Partners />
-        <Testimonials />
+        <Partners partners={partners} />
+        <Testimonials testimonials={testimonials} />
         <FAQ />
         <Contact />
       </main>
       <Footer />
-      <WhatsAppButton />
-    </div>
+      <WhatsAppButton active={active} />
+    </MotionConfig>
   );
 }

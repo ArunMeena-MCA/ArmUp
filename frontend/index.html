@@ -2,18 +2,26 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Full-stack web development & AI engineering studio — chatbots, voicebots, websites, CRMs, and Android apps built to help businesses move faster." />
-    <meta property="og:title" content="Full-Stack & AI Engineering Studio" />
-    <meta property="og:description" content="Two engineers, one team — building AI-powered software that helps businesses cut manual work and scale." />
-    <title>NexBuild Studio — Full-Stack & AI Engineering</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
-      rel="stylesheet"
-    />
+    <title>ArmUp Studio | Full-Stack & AI Engineering</title>
+    <meta name="description" content="ArmUp Studio is a team of 20+ full-stack and AI engineers building chatbots, voicebots, web apps, CRMs and Android apps that cut manual work." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="ArmUp Studio" />
+    <meta property="og:title" content="ArmUp Studio | Full-Stack & AI Engineering" />
+    <meta property="og:description" content="20+ engineers, one team. AI-powered software that helps businesses cut manual work." />
+    <meta name="twitter:card" content="summary" />
+    <meta name="theme-color" content="#F0F2FB" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <!-- Runs before first paint so the page never flashes the wrong theme. Keep the key in sync with src/hooks/useTheme.js -->
+    <script>
+      (function () {
+        var saved = null;
+        try { saved = localStorage.getItem("armup-theme"); } catch (e) {}
+        var theme = saved === "dark" ? "dark" : "light";
+        document.documentElement.dataset.theme = theme;
+        document.querySelector('meta[name="theme-color"]').content = theme === "light" ? "#F0F2FB" : "#080916";
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

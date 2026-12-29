@@ -1,17 +1,32 @@
 // ============================================================================
-// PLACEHOLDER CONTENT — replace with real details (resumes, partners, projects)
-// This is the ONLY file you should need to edit to update most site content.
+// Site copy. Team members, partners and testimonials are NOT here:
+// add those from the admin page at /admin.
 // ============================================================================
 
 export const brand = {
-  name: "UpArm Studio",
-  tagline: "Full-Stack Development & AI Engineering, Shipped by a Two-Person Team",
+  name: "ArmUp Studio",
   email: "uparmstudio@gmail.com",
   phone1: "+91 8719838082",
   phone2: "+91 9109068848",
   whatsapp: "https://wa.me/918719838082",
-  location: "Remote — Available Worldwide",
+  location: "Remote, available worldwide",
 };
+
+// Phrases the hero types out after "We build".
+export const heroPhrases = [
+  "AI chatbots & voicebots",
+  "websites & web apps",
+  "custom CRM systems",
+  "Android apps",
+  "process automation",
+];
+
+// The big numbers in the About section.
+export const stats = [
+  { value: "20+", label: "engineers from different companies and MNCs" },
+  { value: "30+", label: "technologies across AI, web, mobile and cloud" },
+  { value: "24h", label: "or less to get a reply from us" },
+];
 
 export const services = [
   {
@@ -40,7 +55,7 @@ export const services = [
     title: "Android App Development",
     description:
       "Native and cross-platform Android apps connected to your backend and APIs, built for real-world usage and easy maintenance.",
-    tags: ["Mobile-Apps", "Play Store Ready"],
+    tags: ["Mobile Apps", "Play Store Ready"],
   },
   {
     id: "automation",
@@ -54,14 +69,14 @@ export const services = [
     title: "Custom AI Solutions",
     description:
       "Document intelligence, recommendation engines, predictive models, and more — applied AI built around a real business problem.",
-    tags: ["AI-Agents","Machine Learning", "Natural Language Processing", "AI Strategy"],
+    tags: ["AI Agents", "Machine Learning", "Natural Language Processing", "AI Strategy"],
   },
 ];
 
 export const whyUs = [
   {
     title: "Direct Access, No Middlemen",
-    description: "You work directly with the two engineers building your product — not a rotating cast of account managers.",
+    description: "You work directly with the engineers building your product — not a rotating cast of account managers.",
   },
   {
     title: "Full-Stack + AI, In-House",
@@ -73,11 +88,10 @@ export const whyUs = [
   },
   {
     title: "Flexible Team Size",
-    description: "Need more hands for a bigger project? We scale our bench up with vetted collaborators when required.",
+    description: "With 20+ engineers to draw on, we match the team to the project and add people when the scope grows.",
   },
 ];
 
-// PLACEHOLDER — replace with real founder details once resumes are provided.
 export const founders = [
   {
     id: "founder-1",
@@ -86,9 +100,15 @@ export const founders = [
     currentJob: "Software Engineer - AI at Profinch Solutions Pvt. Ltd.",
     education: "MCA, NIT Karnataka",
     achievements: [
-      "Acheived All India Rank 150 in NIMCET 2023",
-      "Worked in OLA Electric Battery Innocation Center, delivered data automation systems for battery testing and analysis",
+      "Achieved All India Rank 150 in NIMCET 2023",
+      "Worked at the OLA Electric Battery Innovation Center, delivered data automation systems for battery testing and analysis",
     ],
+    // Optional: any of github / linkedin / website. Leave out what doesn't apply.
+    links: {
+      github: "https://github.com/ArunMeena-MCA",
+      linkedin: "https://www.linkedin.com/in/arun-meena-nitk/",
+      website: "https://my-portfolio-a-one.vercel.app/",
+    },
   },
   {
     id: "founder-2",
@@ -97,95 +117,83 @@ export const founders = [
     currentJob: "Software Engineer - AI at Profinch Solutions Pvt. Ltd.",
     education: "MCA, NIT Karnataka",
     achievements: [
-      "Acheived All India Rank 154 in NIMCET 2023",
+      "Achieved All India Rank 154 in NIMCET 2023",
       "SSB Recommended for Indian Navy",
       "Worked as a Teaching Assistant for AI/ML courses at KIT",
     ],
+    links: {},
   },
 ];
 
-// PLACEHOLDER — additional bench strength / collaborators you can bring in on larger projects.
-export const extendedTeam = [
-  // {
-  //   id: "member-1",
-  //   name: "Collaborator Name",
-  //   role: "Backend Developer",
-  //   experienceYears: 3,
-  //   skills: ["Node.js", "PostgreSQL", "AWS"],
-  // },
-  // {
-  //   id: "member-2",
-  //   name: "Collaborator Name",
-  //   role: "UI/UX Designer",
-  //   experienceYears: 2,
-  //   skills: ["Figma", "Design Systems", "Prototyping"],
-  // },
-  // {
-  //   id: "member-3",
-  //   name: "Collaborator Name",
-  //   role: "Mobile Developer",
-  //   experienceYears: 3,
-  //   skills: ["Android", "Kotlin", "React Native"],
-  // },
-];
+// The AI part of the toolkit gets its own large card.
+export const aiToolkit = {
+  name: "AI & ML",
+  capabilities: [
+    { title: "LLM applications", description: "Chat, search, writing and document features built on large language models." },
+    { title: "AI agents", description: "Assistants that plan a task, use your tools and finish the work." },
+    { title: "RAG", description: "Answers drawn from your own documents and data, with sources." },
+    { title: "MCP", description: "One standard way to connect AI models to your systems." },
+  ],
+  groups: [
+    { name: "Models", items: ["Claude", "OpenAI GPT", "Gemini", "Grok", "Open-source LLMs"] },
+    { name: "Frameworks", items: ["LangChain", "LangGraph", "Hugging Face", "PyTorch", "TensorFlow", "Vector databases"] },
+  ],
+};
 
 export const techStack = [
-  "C++", "Java", "Python", "JavaScript", "TypeScript", "HTML", "CSS",
-  "React.js","React Native", "Tailwind CSS", "Node.js", "Express.js", "Django", "Flask", "MongoDB", "PostgreSQL", "MySQL", "redis", "Firebase", "Next.js",
-  "TensorFlow", "LangChain", "LangGraph", "Hugging Face Transformers", "PyTorch",
-  "AWS", "Docker", "REST / GraphQL APIs"
-];
-
-// PLACEHOLDER — swap in real case studies once available.
-export const projects = [
   {
-    id: "project-1",
-    title: "AI Support Chatbot for HR",
-    problem: "High volume of repetitive employee queries overwhelming a small support team.",
-    solution: "Built a trained AI chatbot integrated with their HR system and FAQ base.",
-    result: "Reduced first-response time from hours to seconds; support team freed up for complex cases.",
-    tags: ["Chatbot", "LLM", "HR Automation"],
+    name: "Languages",
+    accent: "amber",
+    items: ["Python", "Java", "JavaScript", "TypeScript", "C++", "C#", "Go", "Kotlin", "PHP", "SQL"],
   },
   {
-    id: "project-2",
-    title: "Document Q&A Chatbot",
-    problem: "Difficulty in finding relevant information across scattered documents.",
-    solution: "Built a trained AI chatbot integrated with their document management system.",
-    result: "Cut lead follow-up delays significantly and centralized all client data in one place.",
-    tags: ["Chatbot", "LLM", "Document Management"],
+    name: "Backend",
+    accent: "mint",
+    items: ["Spring Boot", "Node.js", "Express.js", "Django", "Flask", "FastAPI", "REST APIs", "GraphQL"],
   },
   {
-    id: "project-3",
-    title: "Data Automation Pipeline",
-    problem: "Manual data entry and processing tasks were time-consuming and prone to errors.",
-    solution: "Built an automated pipeline to streamline data processing and reduce manual intervention.",
-    result: "Improved monitoring and reporting efficiency, saving hours of manual work each week.",
-    tags: ["Automation", "Data Processing"],
+    name: "Frontend & mobile",
+    accent: "sky",
+    items: ["React.js", "Next.js", "React Native", "Android", "Tailwind CSS", "HTML", "CSS"],
+  },
+  {
+    name: "Data & cloud",
+    accent: "pink",
+    items: ["PostgreSQL", "MySQL", "MongoDB", "Redis", "Firebase", "AWS", "Docker", "Kubernetes", "CI/CD"],
   },
 ];
 
-// PLACEHOLDER — replace with real partner/client company names & logos.
-export const partners = [
-  { id: "partner-1", name: "Acme Technologies" },
-  // { id: "partner-2", name: "Bluewave Solutions" },
-  // { id: "partner-3", name: "Northgate Retail" },
-  // { id: "partner-4", name: "Vertex Analytics" },
+// Short labels that circle in the page background. `accent`: sky, violet, pink, mint or amber.
+export const orbits = [
+  { name: "Languages", accent: "amber", labels: ["Python", "Java", "Go", "TS"] },
+  { name: "Frontend", accent: "sky", labels: ["React", "Next.js", "Tailwind", "Android"] },
+  { name: "Backend", accent: "mint", labels: ["Spring Boot", "Node", "Django", "FastAPI"] },
+  { name: "AI & ML", accent: "violet", labels: ["LLMs", "Agents", "RAG", "MCP", "Claude"] },
+  { name: "Data & cloud", accent: "pink", labels: ["AWS", "Docker", "Redis", "SQL"] },
 ];
 
-// PLACEHOLDER — replace with real client testimonials.
-export const testimonials = [
-  // {
-  //   id: "t1",
-  //   quote: "They understood our workflow better than we did and automated exactly the right parts of it.",
-  //   name: "Client Name",
-  //   role: "Operations Head, Placeholder Co.",
-  // },
-  // {
-  //   id: "t2",
-  //   quote: "Fast, communicative, and the AI chatbot they built actually reduced our support tickets.",
-  //   name: "Client Name",
-  //   role: "Founder, Placeholder Startup",
-  // },
+// How an engagement runs, shown on the timeline.
+export const processSteps = [
+  {
+    title: "Reach out",
+    description:
+      "Send a message about what you want to build or automate. We reply within 24 hours.",
+  },
+  {
+    title: "Discovery call and quote",
+    description:
+      "A short call to understand your requirements, followed by a quote for the whole project.",
+  },
+  {
+    title: "Build",
+    description:
+      "You talk directly to the engineers writing the code. We connect it to the databases, APIs and tools you already use.",
+  },
+  {
+    title: "Launch",
+    description:
+      "We deploy it to production. If the scope grows, we add more of our engineers to keep pace.",
+  },
 ];
 
 export const faqs = [
@@ -207,7 +215,7 @@ export const faqs = [
   {
     question: "Do you take on larger projects that need more people?",
     answer:
-      "Yes. Beyond our core two-person team, we bring in vetted collaborators for design, mobile, and backend work when a project needs more hands.",
+      "Yes. We are a group of 20+ engineers working across different companies and MNCs, so we can put more people on frontend, backend, mobile or AI work when a project needs it.",
   },
   {
     question: "How fast do you respond to inquiries?",

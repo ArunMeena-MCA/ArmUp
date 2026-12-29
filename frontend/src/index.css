@@ -2,114 +2,331 @@
 @tailwind components;
 @tailwind utilities;
 
-html {
-  scroll-behavior: smooth;
-}
-
+/* ---------- Theme tokens ---------- */
 :root {
-  --color-base: 7 11 18;
-  --color-panel: 15 22 32;
-  --color-panel-2: 19 28 41;
-  --color-line: 29 39 52;
-  --color-ink: 231 236 245;
-  --color-ink-muted: 137 150 172;
-  --color-ink-faint: 92 107 130;
   color-scheme: dark;
+  --c-void: 8 9 22;
+  --c-ink: 241 243 255;
+  --c-muted: 160 166 199;
+  --c-line: 255 255 255;
+  --line-alpha: 0.1;
+  --c-sky: 56 189 248;
+  --c-violet: 139 92 246;
+  --c-pink: 244 114 182;
+  --c-mint: 52 211 153;
+  --c-amber: 251 191 36;
+  --c-danger: 252 129 129;
+  --c-whatsapp: 37 211 102;
+  --c-linkedin: 74 158 236;
+
+  --glass-fill: 255 255 255;
+  --glass-alpha: 0.055;
+  --glass-dense: 20 22 46;
+  --glass-dense-alpha: 0.86;
+  --rim-alpha: 0.13;
+  --highlight-alpha: 0.16;
+  --glare-alpha: 0.1;
+  --shadow: 0 0 0;
+  --shadow-alpha: 0.55;
+  --blob-alpha: 0.36;
+  --dot-alpha: 0.07;
+
+  /* Button stops are deeper than the accents so white labels stay readable */
+  --btn-from: 2 119 182;
+  --btn-via: 118 69 230;
+  --btn-to: 200 42 122;
+  --gradient: linear-gradient(100deg, rgb(var(--c-sky)), rgb(var(--c-violet)) 52%, rgb(var(--c-pink)));
 }
 
 :root[data-theme="light"] {
-  --color-base: 239 244 242;
-  --color-panel: 255 255 255;
-  --color-panel-2: 228 237 234;
-  --color-line: 198 213 208;
-  --color-ink: 20 35 34;
-  --color-ink-muted: 72 96 91;
-  --color-ink-faint: 105 127 121;
   color-scheme: light;
+  --c-void: 240 242 251;
+  --c-ink: 18 20 46;
+  --c-muted: 66 72 106;
+  --c-line: 30 35 80;
+  --line-alpha: 0.12;
+  --c-sky: 3 105 161;
+  --c-violet: 109 62 222;
+  --c-pink: 200 42 122;
+  --c-mint: 4 120 87;
+  --c-amber: 161 98 7;
+  --c-danger: 190 24 50;
+  --c-whatsapp: 16 138 62;
+  --c-linkedin: 10 102 194;
+
+  --glass-alpha: 0.5;
+  --glass-dense: 255 255 255;
+  --glass-dense-alpha: 0.9;
+  --rim-alpha: 0.85;
+  --highlight-alpha: 0.9;
+  --glare-alpha: 0.6;
+  --shadow: 60 50 140;
+  --shadow-alpha: 0.2;
+  --blob-alpha: 0.3;
+  --dot-alpha: 0.09;
 }
 
-body {
-  @apply bg-base text-ink font-body antialiased;
-  background-image:
-    radial-gradient(circle at 15% 10%, rgba(53, 240, 201, 0.06), transparent 35%),
-    radial-gradient(circle at 85% 0%, rgba(124, 92, 255, 0.08), transparent 40%);
-  background-attachment: fixed;
-  transition: background-color 300ms ease, color 300ms ease;
-}
-
-:root[data-theme="light"] body {
-  background-image:
-    radial-gradient(circle at 15% 10%, rgba(31, 143, 118, 0.1), transparent 35%),
-    radial-gradient(circle at 85% 0%, rgba(53, 240, 201, 0.12), transparent 40%);
-}
-
-::selection {
-  background: #35f0c9;
-  color: #070b12;
-}
-
-/* Visible keyboard focus for accessibility */
-a:focus-visible,
-button:focus-visible,
-input:focus-visible,
-textarea:focus-visible,
-select:focus-visible {
-  outline: 2px solid #35f0c9;
-  outline-offset: 3px;
-  border-radius: 2px;
-}
-
-::-webkit-scrollbar {
-  width: 10px;
-}
-::-webkit-scrollbar-track {
-  background: #070b12;
-}
-::-webkit-scrollbar-thumb {
-  background: #1d2734;
-  border-radius: 8px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: #35f0c9;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.001ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.001ms !important;
-    scroll-behavior: auto !important;
+/* ---------- Base ---------- */
+@layer base {
+  html {
+    position: relative;
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    background: rgb(var(--c-void));
+    scrollbar-color: rgb(var(--c-muted) / 0.4) transparent;
+  }
+  body {
+    @apply font-sans text-ink antialiased;
+    overflow-x: clip;
+  }
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+  ::selection {
+    background: rgb(var(--c-violet) / 0.4);
+  }
+  :focus-visible {
+    outline: 2px solid rgb(var(--c-violet));
+    outline-offset: 3px;
   }
 }
 
-/* Reusable utility classes */
-.section-eyebrow {
-  @apply font-semibold text-xs uppercase tracking-[0.2em] text-signal;
+/* ---------- Building blocks ---------- */
+@layer components {
+  .shell {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  }
+  .section {
+    @apply py-20 sm:py-28;
+  }
+
+  .glass,
+  .glass-dense {
+    border: 1px solid rgb(var(--glass-fill) / var(--rim-alpha));
+  }
+  .glass {
+    background: linear-gradient(
+      160deg,
+      rgb(var(--glass-fill) / calc(var(--glass-alpha) + 0.04)),
+      rgb(var(--glass-fill) / var(--glass-alpha)) 55%
+    );
+    -webkit-backdrop-filter: blur(24px) saturate(170%);
+    backdrop-filter: blur(24px) saturate(170%);
+    box-shadow:
+      inset 0 1px rgb(255 255 255 / var(--highlight-alpha)),
+      0 24px 60px -28px rgb(var(--shadow) / var(--shadow-alpha));
+  }
+  .glass-dense {
+    background: rgb(var(--glass-dense) / var(--glass-dense-alpha));
+    -webkit-backdrop-filter: blur(28px) saturate(180%);
+    backdrop-filter: blur(28px) saturate(180%);
+    box-shadow:
+      inset 0 1px rgb(255 255 255 / var(--highlight-alpha)),
+      0 30px 80px -24px rgb(var(--shadow) / calc(var(--shadow-alpha) + 0.1));
+  }
+
+  /* `translate` is separate from `transform`, so the lift never fights the tilt */
+  .glass-card {
+    @apply relative rounded-panel;
+    transition: translate 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .glass-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.4s;
+    background: radial-gradient(
+      380px circle at var(--gx, 50%) var(--gy, 0%),
+      rgb(255 255 255 / var(--glare-alpha)),
+      transparent 60%
+    );
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .glass-card:hover {
+      translate: 0 -4px;
+    }
+    .glass-card:hover::after {
+      opacity: 1;
+    }
+  }
+
+  .text-gradient {
+    background: var(--gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    /* room for descenders and tight tracking, which clipping would cut */
+    padding: 0 0.05em 0.12em 0;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full px-6 py-3 text-[15px] font-medium transition duration-300 ease-aurora active:scale-[0.97] disabled:pointer-events-none disabled:opacity-60;
+  }
+  .btn-primary {
+    color: #fff;
+    background: linear-gradient(100deg, rgb(var(--btn-from)), rgb(var(--btn-via)) 52%, rgb(var(--btn-to)));
+    background-size: 150% 100%;
+    box-shadow:
+      inset 0 1px rgb(255 255 255 / 0.3),
+      0 12px 28px -14px rgb(var(--btn-via) / 0.8);
+  }
+  .btn-primary:hover {
+    background-position: 100% 0;
+  }
+  .btn-glass,
+  .chip-round {
+    @apply text-ink;
+    background: rgb(var(--glass-fill) / calc(var(--glass-alpha) + 0.03));
+    border: 1px solid rgb(var(--glass-fill) / var(--rim-alpha));
+    box-shadow:
+      inset 0 1px rgb(255 255 255 / var(--highlight-alpha)),
+      0 8px 22px -14px rgb(var(--shadow) / var(--shadow-alpha));
+  }
+  .btn-glass:hover {
+    background: rgb(var(--glass-fill) / calc(var(--glass-alpha) * 1.5 + 0.06));
+  }
+  .chip-round {
+    @apply inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-lg transition duration-300 ease-aurora;
+  }
+  .chip-round:hover {
+    border-color: rgb(var(--brand, var(--c-violet)) / 0.6);
+    transform: translateY(-2px);
+  }
+
+  .tag {
+    @apply inline-flex items-center rounded-full border border-line px-2.5 py-1 font-mono text-[11px] leading-none text-muted;
+    background: rgb(var(--glass-fill) / calc(var(--glass-alpha) * 0.8));
+  }
+
+  .field {
+    @apply w-full rounded-2xl border border-line px-4 py-3 text-[15px] text-ink outline-none transition placeholder:text-muted/80;
+    background: rgb(var(--glass-fill) / calc(var(--glass-alpha) + 0.02));
+  }
+  .field:focus {
+    border-color: rgb(var(--c-violet) / 0.8);
+    box-shadow: 0 0 0 4px rgb(var(--c-violet) / 0.2);
+  }
+  .field[aria-invalid="true"] {
+    border-color: rgb(var(--c-danger));
+  }
+  .field option {
+    background: rgb(var(--glass-dense));
+    color: rgb(var(--c-ink));
+  }
 }
 
-.section-heading {
-  @apply font-display text-3xl sm:text-4xl font-semibold text-ink mt-3;
+/* ---------- Team marquee ---------- */
+.mini-card {
+  /* no backdrop blur: many moving blurred cards would be slow */
+  background: rgb(var(--glass-dense) / 0.55);
+  border: 1px solid rgb(var(--glass-fill) / var(--rim-alpha));
+  box-shadow: inset 0 1px rgb(255 255 255 / var(--highlight-alpha));
+}
+.marquee {
+  overflow-x: auto;
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+}
+.marquee-moving {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 48px, #000 calc(100% - 48px), transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 48px, #000 calc(100% - 48px), transparent);
+}
+.marquee-moving .marquee-track {
+  animation: marquee var(--marquee-time) linear infinite;
+}
+.marquee-moving:hover .marquee-track,
+.marquee-moving:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+@keyframes marquee {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
 }
 
-.section-sub {
-  @apply text-ink-muted mt-4 max-w-2xl leading-relaxed;
+/* ---------- Aurora background ---------- */
+.aurora-blob {
+  position: absolute;
+  border-radius: 50%;
+  /* a soft radial gradient looks like a blurred blob but costs far less to animate */
+  background: radial-gradient(closest-side, rgb(var(--blob) / var(--blob-alpha)), rgb(var(--blob) / calc(var(--blob-alpha) * 0.45)) 45%, transparent);
+  animation: drift-a 26s ease-in-out infinite;
+  will-change: transform;
+}
+.aurora-dots {
+  background-image: radial-gradient(rgb(var(--c-ink) / var(--dot-alpha)) 1px, transparent 1.4px);
+  background-size: 30px 30px;
+}
+.aurora-systems {
+  /* fades the orbits out behind the central text */
+  -webkit-mask-image: radial-gradient(ellipse 54% 50% at 50% 46%, transparent 62%, #000 100%);
+  mask-image: radial-gradient(ellipse 54% 50% at 50% 46%, transparent 62%, #000 100%);
+}
+.orbit {
+  animation: spin-cw var(--orbit-time) linear infinite;
+}
+.orbit-label {
+  transform: translate(-50%, -50%);
+  animation: spin-ccw var(--orbit-time) linear infinite;
 }
 
-.card-surface {
-  @apply bg-base-panel/70 border border-base-line rounded-xl backdrop-blur-xl;
-  box-shadow: 0 18px 50px -35px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+@keyframes drift-a {
+  50% { transform: translate(8vw, 6vh) scale(1.12); }
+}
+@keyframes drift-b {
+  50% { transform: translate(-10vw, 8vh) scale(0.92); }
+}
+@keyframes drift-c {
+  50% { transform: translate(6vw, -8vh) scale(1.1); }
+}
+@keyframes float {
+  50% { transform: translate(14px, -18px); }
+}
+@keyframes spin-cw {
+  to { transform: rotate(360deg); }
+}
+/* labels sit at -angle and rotate back, so they always read upright */
+@keyframes spin-ccw {
+  to { transform: translate(-50%, -50%) rotate(-360deg); }
+}
+@keyframes nudge {
+  50% { transform: translateY(6px); }
+}
+@keyframes caret {
+  50% { opacity: 0; }
 }
 
-:root[data-theme="light"] .card-surface {
-  box-shadow: 0 18px 50px -35px rgba(20, 65, 56, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+@media (max-width: 640px) {
+  .glass {
+    -webkit-backdrop-filter: blur(14px) saturate(160%);
+    backdrop-filter: blur(14px) saturate(160%);
+  }
 }
 
-.btn-primary {
-  @apply inline-flex items-center justify-center gap-2 rounded-lg bg-signal px-6 py-3 font-semibold text-base tracking-tight text-[#04120E] transition-transform duration-200 hover:scale-[1.03] hover:shadow-[0_0_30px_-5px_rgba(53,240,201,0.6)] active:scale-[0.98];
-}
-
-.btn-secondary {
-  @apply inline-flex items-center justify-center gap-2 rounded-lg border border-base-line bg-base-panel px-6 py-3 font-semibold text-ink transition-colors duration-200 hover:border-signal hover:text-signal;
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+  /* the team row becomes a normal scrollable list */
+  .marquee-moving {
+    overflow-x: auto;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .marquee-copy {
+    display: none !important;
+  }
 }

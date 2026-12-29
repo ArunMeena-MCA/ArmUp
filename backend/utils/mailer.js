@@ -5,6 +5,10 @@ function buildTransport() {
     host: process.env.SMTP_HOST,
     port: Number(process.env.SMTP_PORT) || 465,
     secure: process.env.SMTP_SECURE !== "false", // true for port 465, false for 587
+    // Give up quickly if the mail server hangs; the lead is already saved
+    connectionTimeout: 8000,
+    greetingTimeout: 8000,
+    socketTimeout: 12000,
     auth: {
       user: process.env.SMTP_USER,
       pass: process.env.SMTP_PASS,
@@ -64,6 +68,9 @@ function buildNotificationEmail(lead) {
 }
 
 async function sendLeadNotification(lead) {
+  if (!process.env.SMTP_USER || !process.env.SMTP_PASS || !process.env.NOTIFY_EMAIL) {
+    throw new Error("SMTP_USER, SMTP_PASS and NOTIFY_EMAIL must be set in .env");
+  }
   const transport = buildTransport();
   const { html, text } = buildNotificationEmail(lead);
 

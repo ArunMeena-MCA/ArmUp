@@ -12,15 +12,27 @@ const contactLimiter = rateLimit({
   message: { success: false, message: "Too many requests. Please try again later." },
   standardHeaders: true,
   legacyHeaders: false,
+  skipFailedRequests: true, // a typo in the form shouldn't use up someone's attempts
 });
 
+const SUCCESS_MESSAGE = "Thanks! Your message was received. We'll get back to you soon.";
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-function validateLead(body) {
+const MAX_LENGTH = { name: 100, email: 254, phone: 40, company: 120, projectType: 60, message: 5000 };
+
+// Turns whatever was posted into trimmed, length-limited strings
+function cleanLead(body) {
+  const lead = {};
+  for (const [field, max] of Object.entries(MAX_LENGTH)) {
+    let value = typeof body?.[field] === "string" ? body[field] : "";
+    if (field !== "message") value = value.replace(/\s+/g, " "); // single-line fields
+    lead[field] = value.trim().slice(0, max);
+  }
+  return lead;
+}
+
+function validateLead({ name, email, message }) {
   const errors = {};
-  const name = (body.name || "").trim();
-  const email = (body.email || "").trim();
-  const message = (body.message || "").trim();
 
   if (!name || name.length < 2) errors.name = "Please enter your full name.";
   if (!email || !EMAIL_REGEX.test(email)) errors.email = "Please enter a valid email address.";
@@ -31,19 +43,20 @@ function validateLead(body) {
 
 router.post("/", contactLimiter, async (req, res) => {
   try {
-    const errors = validateLead(req.body);
+    // Honeypot: people never see this field, so anything in it came from a bot
+    if (req.body?.website) {
+      return res.status(200).json({ success: true, message: SUCCESS_MESSAGE });
+    }
+
+    const fields = cleanLead(req.body);
+    const errors = validateLead(fields);
     if (Object.keys(errors).length > 0) {
       return res.status(400).json({ success: false, message: "Please fix the errors and try again.", errors });
     }
 
     const lead = {
       id: Date.now().toString(36) + Math.random().toString(36).slice(2, 8),
-      name: req.body.name.trim(),
-      email: req.body.email.trim(),
-      phone: (req.body.phone || "").trim(),
-      company: (req.body.company || "").trim(),
-      projectType: (req.body.projectType || "").trim(),
-      message: req.body.message.trim(),
+      ...fields,
       submittedAt: new Date().toISOString(),
     };
 
@@ -58,14 +71,14 @@ router.post("/", contactLimiter, async (req, res) => {
       // the lead is safely stored and can be checked via the admin endpoint.
       return res.status(200).json({
         success: true,
-        message: "Thanks! Your message was received. We'll get back to you soon.",
+        message: SUCCESS_MESSAGE,
         emailDelivered: false,
       });
     }
 
     return res.status(200).json({
       success: true,
-      message: "Thanks! Your message was received. We'll get back to you soon.",
+      message: SUCCESS_MESSAGE,
       emailDelivered: true,
     });
   } catch (err) {
