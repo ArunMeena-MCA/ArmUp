@@ -86,6 +86,15 @@ backend, which emails you the details and also saves a backup copy to
 You can use any other SMTP provider (Outlook, Zoho, SendGrid, etc.) by changing `SMTP_HOST` /
 `SMTP_PORT` / `SMTP_SECURE` accordingly.
 
+### On Render's free plan: use Resend
+
+Render's free plan blocks the ports Gmail needs, so emails have to go over HTTPS instead:
+
+1. Sign up at resend.com with the address that should receive the messages, and create an API key.
+2. On Render, set `RESEND_API_KEY` to that key and `NOTIFY_EMAIL` to the same address.
+
+To send to other addresses, verify your own domain in Resend and set `RESEND_FROM`.
+
 > If email sending ever fails (wrong credentials, provider downtime, etc.), the lead is still
 > saved to `backend/data/leads.json` so nothing is lost. You can view all saved leads by visiting
 > `GET /api/leads` with header `x-admin-key: <ADMIN_KEY from your .env>` (set `ADMIN_KEY`

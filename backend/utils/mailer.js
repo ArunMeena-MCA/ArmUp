@@ -67,20 +67,54 @@ function buildNotificationEmail(lead) {
   return { html, text };
 }
 
-async function sendLeadNotification(lead) {
-  if (!process.env.SMTP_USER || !process.env.SMTP_PASS || !process.env.NOTIFY_EMAIL) {
-    throw new Error("SMTP_USER, SMTP_PASS and NOTIFY_EMAIL must be set in .env");
+// Sends over HTTPS, which works on hosts that block mail ports (Render's free plan does)
+async function sendWithResend({ fromName, to, replyTo, subject, text, html }) {
+  const response = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${process.env.RESEND_API_KEY.trim()}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      from: `${fromName} <${process.env.RESEND_FROM || "onboarding@resend.dev"}>`,
+      to: [to],
+      reply_to: replyTo,
+      subject,
+      text,
+      html,
+    }),
+    signal: AbortSignal.timeout(10000),
+  });
+  if (!response.ok) {
+    const { message } = await response.json().catch(() => ({}));
+    throw new Error(`Resend replied ${response.status}: ${message || "no reason given"}`);
   }
-  const transport = buildTransport();
-  const { html, text } = buildNotificationEmail(lead);
+}
 
-  await transport.sendMail({
-    from: `"${process.env.FROM_NAME || "Portfolio Website"}" <${process.env.SMTP_USER}>`,
-    to: process.env.NOTIFY_EMAIL,
-    replyTo: lead.email,
-    subject: `New Lead: ${lead.name} - ${lead.projectType || "General Inquiry"}`,
+async function sendWithSmtp({ fromName, to, replyTo, subject, text, html }) {
+  await buildTransport().sendMail({
+    from: `"${fromName}" <${process.env.SMTP_USER}>`,
+    to,
+    replyTo,
+    subject,
     text,
     html,
+  });
+}
+
+async function sendLeadNotification(lead) {
+  const { RESEND_API_KEY, SMTP_USER, SMTP_PASS, NOTIFY_EMAIL, FROM_NAME } = process.env;
+  if (!NOTIFY_EMAIL || !(RESEND_API_KEY || (SMTP_USER && SMTP_PASS))) {
+    throw new Error("Set NOTIFY_EMAIL, plus either RESEND_API_KEY or SMTP_USER and SMTP_PASS");
+  }
+
+  const send = RESEND_API_KEY ? sendWithResend : sendWithSmtp;
+  await send({
+    fromName: FROM_NAME || "Portfolio Website",
+    to: NOTIFY_EMAIL.trim(),
+    replyTo: lead.email,
+    subject: `New Lead: ${lead.name} - ${lead.projectType || "General Inquiry"}`.replace(/\s+/g, " "),
+    ...buildNotificationEmail(lead),
   });
 }
 
