@@ -1,6 +1,6 @@
 import { useRef } from "react";
 import { motion, useScroll, useSpring } from "framer-motion";
-import { processSteps } from "../data/content";
+import { partnership, processSteps } from "../data/content";
 import GlassCard from "./GlassCard";
 import SectionHeading from "./SectionHeading";
 
@@ -38,6 +38,22 @@ export default function Process() {
             </li>
           ))}
         </ol>
+
+        <GlassCard tilt={false} className="mt-12 grid gap-10 p-7 sm:p-10 lg:grid-cols-[1fr_1.2fr] lg:gap-16">
+          <div>
+            <h3 className="text-3xl font-semibold tracking-tight">{partnership.title}</h3>
+            <p className="mt-4 leading-relaxed text-muted">{partnership.description}</p>
+            <a href="#contact" className="btn btn-primary mt-7">{partnership.cta}</a>
+          </div>
+          <dl className="divide-y divide-line">
+            {partnership.points.map(({ title, description }) => (
+              <div key={title} className="grid gap-1 py-5 first:pt-0 last:pb-0 sm:grid-cols-[7rem_1fr] sm:gap-6">
+                <dt className="text-lg font-semibold tracking-tight">{title}</dt>
+                <dd className="leading-relaxed text-muted">{description}</dd>
+              </div>
+            ))}
+          </dl>
+        </GlassCard>
       </div>
     </section>
   );

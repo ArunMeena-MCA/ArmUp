@@ -96,12 +96,15 @@ export const founders = [
   {
     id: "founder-1",
     name: "Arun Meena",
-    designation: "Co-Founder & Full-Stack AI Engineer",
-    currentJob: "Software Engineer - AI at Profinch Solutions Pvt. Ltd.",
+    designation: "Co-Founder & Lead Engineer",
+    experience: [
+      "Software Engineer - AI at Profinch Solutions Pvt. Ltd.",
+      "Previously Engineering Trainee at OLA Electric",
+    ],
     education: "MCA, NIT Karnataka",
     achievements: [
       "Achieved All India Rank 150 in NIMCET 2023",
-      "Worked at the OLA Electric Battery Innovation Center, delivered data automation systems for battery testing and analysis",
+      "Delivered data automation systems for battery testing and analysis at the OLA Electric Battery Innovation Center",
     ],
     // Optional: any of github / linkedin / website. Leave out what doesn't apply.
     links: {
@@ -113,8 +116,8 @@ export const founders = [
   {
     id: "founder-2",
     name: "Ujjwal Panchal",
-    designation: "Co-Founder & Full-Stack AI Engineer",
-    currentJob: "Software Engineer - AI at Profinch Solutions Pvt. Ltd.",
+    designation: "Co-Founder & AI Lead",
+    experience: ["Software Engineer - AI at Profinch Solutions Pvt. Ltd."],
     education: "MCA, NIT Karnataka",
     achievements: [
       "Achieved All India Rank 154 in NIMCET 2023",
@@ -196,6 +199,19 @@ export const processSteps = [
   },
 ];
 
+// The panel that closes the process section: what we do beyond the first release.
+export const partnership = {
+  title: "We stay on after launch",
+  description:
+    "Hand us the whole product, not just the first version. We're open to long-term work with startups, businesses and agencies.",
+  cta: "Talk about working together",
+  points: [
+    { title: "Build", description: "Design and development, from the first idea to a working product." },
+    { title: "Deploy", description: "Hosting, domains and releases set up, so going live isn't your problem." },
+    { title: "Maintain", description: "Fixes, updates and new features as your users and business grow." },
+  ],
+};
+
 export const faqs = [
   {
     question: "What kind of projects do you take on?",
@@ -211,6 +227,11 @@ export const faqs = [
     question: "Can you work with our existing systems?",
     answer:
       "Yes — we regularly integrate with existing databases, third-party APIs, and internal tools rather than starting from scratch.",
+  },
+  {
+    question: "Do you look after the product once it's live?",
+    answer:
+      "Yes. We can handle hosting, fixes, updates and new features after launch. Many products need steady work rather than a one-time build, so we're happy to work with you long term.",
   },
   {
     question: "Do you take on larger projects that need more people?",

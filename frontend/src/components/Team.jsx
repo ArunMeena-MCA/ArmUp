@@ -29,9 +29,11 @@ export default function Team({ members }) {
               </div>
 
               <ul className="mt-7 space-y-3 text-muted">
-                <li className="flex gap-3">
-                  <HiOutlineBriefcase className="mt-0.5 shrink-0 text-xl" aria-hidden="true" /> {founder.currentJob}
-                </li>
+                {founder.experience.map((job) => (
+                  <li key={job} className="flex gap-3">
+                    <HiOutlineBriefcase className="mt-0.5 shrink-0 text-xl" aria-hidden="true" /> {job}
+                  </li>
+                ))}
                 <li className="flex gap-3">
                   <HiOutlineAcademicCap className="mt-0.5 shrink-0 text-xl" aria-hidden="true" /> {founder.education}
                 </li>
