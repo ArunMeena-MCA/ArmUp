@@ -122,5 +122,7 @@ The rest of the copy (brand details, stats, services, co-founders, process, tech
 - **Persistent storage:** leads and everything added in the admin page are JSON files. Most hosts wipe
   the app folder on every redeploy, so attach a persistent disk and set `DATA_DIR` to it. To move to a
   database later, only `backend/utils/leadsStore.js` and `contentStore.js` need to change.
+- **Analytics:** the site reports page views to Vercel Web Analytics. Turn it on once in the Vercel
+  project under **Analytics > Enable**. The Analytics button on `/admin` opens the results.
 - **`/admin` route:** the static host must serve `index.html` for `/admin`. `vercel.json` (Vercel) and
   `public/_redirects` (Netlify) already do this.

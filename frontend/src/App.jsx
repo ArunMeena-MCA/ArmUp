@@ -1,3 +1,4 @@
+import { Analytics } from "@vercel/analytics/react";
 import { MotionConfig } from "framer-motion";
 import { useActiveSection } from "./hooks/useActiveSection";
 import { useSiteContent } from "./hooks/useSiteContent";
@@ -43,6 +44,8 @@ export default function App() {
       </main>
       <Footer />
       <WhatsAppButton active={active} />
+      {/* Page views for Vercel Web Analytics. Not on /admin, so our own visits there aren't counted. */}
+      <Analytics />
     </MotionConfig>
   );
 }

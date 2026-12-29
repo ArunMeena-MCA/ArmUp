@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { HiOutlineLogout, HiOutlineMoon, HiOutlineSun } from "react-icons/hi";
+import { HiOutlineChartBar, HiOutlineLogout, HiOutlineMoon, HiOutlineSun } from "react-icons/hi";
 import Field from "../components/Field";
 import { brand } from "../data/content";
 import { useTheme } from "../hooks/useTheme";
@@ -7,6 +7,11 @@ import { api } from "../lib/api";
 import CollectionEditor from "./CollectionEditor";
 import { COLLECTIONS } from "./collections";
 import Messages from "./Messages";
+
+// Opens the Analytics page of the Vercel project. The default link lets you pick the project;
+// set VITE_ANALYTICS_URL to its exact address to skip that step.
+const ANALYTICS_URL =
+  import.meta.env.VITE_ANALYTICS_URL || "https://vercel.com/d?to=%2F%5Bteam%5D%2F%5Bproject%5D%2Fanalytics&title=Open+Web+Analytics";
 
 const SESSION_KEY = "armup-admin-key"; // sessionStorage: forgotten when the tab closes
 
@@ -64,7 +69,19 @@ export default function AdminApp() {
             {brand.name} <span className="font-normal text-muted">Admin</span>
           </p>
           <div className="flex items-center gap-2">
-            <a href="/" className="px-2 text-sm text-muted transition-colors hover:text-ink">View site</a>
+            {data && (
+              <a
+                href={ANALYTICS_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Analytics (opens Vercel in a new tab)"
+                className="btn btn-glass !px-3 !py-2 !text-sm sm:!px-4"
+              >
+                <HiOutlineChartBar className="text-lg" aria-hidden="true" />
+                <span className="hidden sm:inline">Analytics</span>
+              </a>
+            )}
+            <a href="/" className="whitespace-nowrap px-2 text-sm text-muted transition-colors hover:text-ink">View site</a>
             <button type="button" onClick={toggleTheme} aria-label={`Switch to ${theme === "light" ? "dark" : "light"} theme`} className="chip-round !h-10 !w-10">
               {theme === "light" ? <HiOutlineMoon /> : <HiOutlineSun />}
             </button>
