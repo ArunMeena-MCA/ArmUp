@@ -3,7 +3,7 @@
 The studio site for a group of 20+ full-stack and AI engineers.
 
 - **Frontend:** React (JavaScript) + Tailwind CSS + Framer Motion, built with Vite
-- **Backend:** Node.js + Express + Nodemailer (contact form emails) + MongoDB or JSON file storage
+- **Backend:** Node.js + Express + Nodemailer (contact form emails) + Turso (SQLite) or JSON file storage
 
 ---
 
@@ -19,8 +19,8 @@ ArmUp/
 │   │   ├── analytics.js     # /api/analytics - counts visits; reading needs the admin key
 │   │   └── leads.js         # GET /api/leads - admin view of saved leads
 │   ├── middleware/requireAdmin.js  # Checks the x-admin-key header
-│   ├── utils/               # Mailer, storage (MongoDB or files), content rules, analytics
-│   ├── data/                # Saved data when MONGODB_URI is not set (git-ignored)
+│   ├── utils/               # Mailer, storage (Turso or files), content rules, analytics
+│   ├── data/                # Saved data when Turso is not set up (git-ignored)
 │   ├── .env.example         # Copy to .env and fill in real values
 │   └── package.json
 │
@@ -129,10 +129,10 @@ The rest of the copy (brand details, stats, services, co-founders, process, tech
   `CLIENT_ORIGIN` to your deployed frontend URL, set `TRUST_PROXY=1` if the host puts a proxy in
   front of the app, plus `VITE_API_BASE_URL` in the frontend to your
   deployed backend URL.
-- **Permanent storage (free):** messages, team, partners, testimonials and analytics are saved in MongoDB
-  when `MONGODB_URI` is set. Create a free M0 cluster at mongodb.com/atlas, allow access from anywhere
-  (`0.0.0.0/0`, since Render's free plan has no fixed address), and paste the connection string into
-  `MONGODB_URI`. Without it, data goes to files that most hosts wipe on every restart.
+- **Permanent storage (free):** messages, team, partners, testimonials and analytics are saved in Turso
+  (hosted SQLite) when `TURSO_DATABASE_URL` and `TURSO_AUTH_TOKEN` are set. Create a database at turso.tech
+  and copy both from there; the table is created automatically. Without them, data goes to files that most
+  hosts wipe on every restart.
 - **Analytics:** built in and free, at `/admin#analytics`. The backend keeps daily totals only: no cookies
   or IP addresses. Add `?utm_source=instagram` (or any name) to links you share to see which ones work.
 - **`/admin` route:** the static host must serve `index.html` for `/admin`. `vercel.json` (Vercel) and

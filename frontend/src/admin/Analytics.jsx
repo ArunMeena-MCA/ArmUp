@@ -96,7 +96,7 @@ export default function Analytics({ adminKey, onUnauthorized }) {
       {!persistent && (
         <p className="rounded-2xl border border-amber/50 bg-amber/10 px-5 py-4 text-sm leading-relaxed">
           Data is being saved to files. That&rsquo;s fine on your own computer, but free hosting deletes them on every
-          restart. Set MONGODB_URI on the server to keep it for good.
+          restart. Set TURSO_DATABASE_URL and TURSO_AUTH_TOKEN on the server to keep it for good.
         </p>
       )}
 

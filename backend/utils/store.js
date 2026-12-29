@@ -1,9 +1,9 @@
 const fs = require("fs");
 const path = require("path");
 
-// Named JSON values that survive restarts. With MONGODB_URI set they live in MongoDB; otherwise
+// Named JSON values that survive restarts. With TURSO_DATABASE_URL set they live in Turso; otherwise
 // in files under DATA_DIR, which is fine locally but gets wiped by hosts like Render's free plan.
-const isPersistent = Boolean(process.env.MONGODB_URI);
+const isPersistent = Boolean(process.env.TURSO_DATABASE_URL);
 const DATA_DIR = process.env.DATA_DIR || path.join(__dirname, "..", "data");
 
 const files = {
@@ -37,31 +37,42 @@ const files = {
   },
 };
 
-let connection;
-function collection() {
-  if (!connection) {
-    const { MongoClient } = require("mongodb");
-    const client = new MongoClient(process.env.MONGODB_URI, { serverSelectionTimeoutMS: 8000 });
-    connection = client.connect().then(() => client.db("armup").collection("store"));
-    connection.catch(() => {
-      connection = undefined; // try again on the next request
+let ready;
+// Resolves to the Turso client once the table exists
+function database() {
+  if (!ready) {
+    ready = (async () => {
+      const { createClient } = require("@libsql/client/web");
+      const client = createClient({
+        url: process.env.TURSO_DATABASE_URL.trim(),
+        authToken: process.env.TURSO_AUTH_TOKEN?.trim(),
+        // Give up on a slow database rather than leaving the visitor waiting
+        fetch: (request) => fetch(request, { signal: AbortSignal.timeout(8000) }),
+      });
+      await client.execute("CREATE TABLE IF NOT EXISTS store (name TEXT PRIMARY KEY, json TEXT NOT NULL, saved_at TEXT NOT NULL)");
+      return client;
+    })();
+    ready.catch(() => {
+      ready = undefined; // try again on the next request
     });
   }
-  return connection;
+  return ready;
 }
 
-const mongo = {
+const turso = {
   async load(name) {
-    const doc = await (await collection()).findOne({ _id: name });
-    return doc ? JSON.parse(doc.json) : undefined;
+    const { rows } = await (await database()).execute({ sql: "SELECT json FROM store WHERE name = ?", args: [name] });
+    return rows.length ? JSON.parse(rows[0].json) : undefined;
   },
-  // Kept as a JSON string, so keys like "google.com" need no escaping
   async save(name, value) {
-    await (await collection()).replaceOne({ _id: name }, { json: JSON.stringify(value), savedAt: new Date() }, { upsert: true });
+    await (await database()).execute({
+      sql: "INSERT OR REPLACE INTO store (name, json, saved_at) VALUES (?, ?, ?)",
+      args: [name, JSON.stringify(value), new Date().toISOString()],
+    });
   },
 };
 
-const backend = isPersistent ? mongo : files;
+const backend = isPersistent ? turso : files;
 
 function createStore(name, fallback) {
   const isValid = (value) =>
