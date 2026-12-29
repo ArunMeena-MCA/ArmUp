@@ -4,14 +4,16 @@ import Field from "../components/Field";
 import { brand } from "../data/content";
 import { useTheme } from "../hooks/useTheme";
 import { api } from "../lib/api";
+import Analytics from "./Analytics";
 import CollectionEditor from "./CollectionEditor";
 import { COLLECTIONS } from "./collections";
 import Messages from "./Messages";
 
-// Opens the Analytics page of the Vercel project. The default link lets you pick the project;
-// set VITE_ANALYTICS_URL to its exact address to skip that step.
-const ANALYTICS_URL =
-  import.meta.env.VITE_ANALYTICS_URL || "https://vercel.com/d?to=%2F%5Bteam%5D%2F%5Bproject%5D%2Fanalytics&title=Open+Web+Analytics";
+const TABS = [...COLLECTIONS, { key: "messages", label: "Messages" }];
+const tabFromUrl = () => {
+  const key = window.location.hash.slice(1);
+  return key === "analytics" || TABS.some((tab) => tab.key === key) ? key : "members";
+};
 
 const SESSION_KEY = "armup-admin-key"; // sessionStorage: forgotten when the tab closes
 
@@ -19,9 +21,15 @@ export default function AdminApp() {
   const [theme, toggleTheme] = useTheme();
   const [adminKey, setAdminKey] = useState(() => sessionStorage.getItem(SESSION_KEY) || "");
   const [data, setData] = useState(null); // { leads, content } once signed in
-  const [tab, setTab] = useState("members");
+  const [tab, setTab] = useState(tabFromUrl); // kept in the URL, so /admin#analytics can be bookmarked
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(Boolean(adminKey));
+
+  useEffect(() => {
+    const onHashChange = () => setTab(tabFromUrl());
+    window.addEventListener("hashchange", onHashChange);
+    return () => window.removeEventListener("hashchange", onHashChange);
+  }, []);
 
   const signOut = useCallback((message = "") => {
     sessionStorage.removeItem(SESSION_KEY);
@@ -71,11 +79,10 @@ export default function AdminApp() {
           <div className="flex items-center gap-2">
             {data && (
               <a
-                href={ANALYTICS_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Analytics (opens Vercel in a new tab)"
-                className="btn btn-glass !px-3 !py-2 !text-sm sm:!px-4"
+                href="#analytics"
+                aria-label="Analytics"
+                aria-current={tab === "analytics" ? "page" : undefined}
+                className={`btn !px-3 !py-2 !text-sm sm:!px-4 ${tab === "analytics" ? "btn-primary" : "btn-glass"}`}
               >
                 <HiOutlineChartBar className="text-lg" aria-hidden="true" />
                 <span className="hidden sm:inline">Analytics</span>
@@ -100,20 +107,21 @@ export default function AdminApp() {
         ) : (
           <>
             <nav aria-label="Admin sections" className="mb-8 flex flex-wrap gap-2">
-              {[...COLLECTIONS, { key: "messages", label: "Messages" }].map(({ key, label }) => (
-                <button
+              {TABS.map(({ key, label }) => (
+                <a
                   key={key}
-                  type="button"
-                  onClick={() => setTab(key)}
+                  href={`#${key}`}
                   aria-current={tab === key ? "page" : undefined}
                   className={`btn !px-5 !py-2.5 ${tab === key ? "btn-primary" : "btn-glass"}`}
                 >
                   {label}
                   <span className="font-mono text-xs opacity-80">{(data.content[key] || data.leads).length}</span>
-                </button>
+                </a>
               ))}
             </nav>
-            {collection ? (
+            {tab === "analytics" && <Analytics adminKey={adminKey} onUnauthorized={signOut} />}
+            {tab === "messages" && <Messages leads={data.leads} />}
+            {collection && (
               <CollectionEditor
                 key={tab}
                 collection={collection}
@@ -122,8 +130,6 @@ export default function AdminApp() {
                 onChange={(items) => setData((prev) => ({ ...prev, content: { ...prev.content, [tab]: items } }))}
                 onUnauthorized={signOut}
               />
-            ) : (
-              <Messages leads={data.leads} />
             )}
           </>
         )}

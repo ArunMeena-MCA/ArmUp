@@ -3,7 +3,7 @@
 The studio site for a group of 20+ full-stack and AI engineers.
 
 - **Frontend:** React (JavaScript) + Tailwind CSS + Framer Motion, built with Vite
-- **Backend:** Node.js + Express + Nodemailer (contact form emails) + JSON file storage
+- **Backend:** Node.js + Express + Nodemailer (contact form emails) + MongoDB or JSON file storage
 
 ---
 
@@ -16,10 +16,11 @@ ArmUp/
 │   ├── routes/
 │   │   ├── contact.js       # POST /api/contact - validates + emails + saves lead
 │   │   ├── content.js       # /api/content - public read; add/edit/delete need the admin key
+│   │   ├── analytics.js     # /api/analytics - counts visits; reading needs the admin key
 │   │   └── leads.js         # GET /api/leads - admin view of saved leads
 │   ├── middleware/requireAdmin.js  # Checks the x-admin-key header
-│   ├── utils/               # Mailer, JSON file store, content rules
-│   ├── data/                # leads.json + content.json, created on first save (git-ignored)
+│   ├── utils/               # Mailer, storage (MongoDB or files), content rules, analytics
+│   ├── data/                # Saved data when MONGODB_URI is not set (git-ignored)
 │   ├── .env.example         # Copy to .env and fill in real values
 │   └── package.json
 │
@@ -94,7 +95,7 @@ You can use any other SMTP provider (Outlook, Zoho, SendGrid, etc.) by changing 
 
 ## 4. Updating the Site
 
-### Admin page (team, partners, testimonials, messages)
+### Admin page (team, partners, testimonials, messages, analytics)
 
 1. Set `ADMIN_KEY` in `backend/.env` to a long random value and restart the backend.
 2. Open `/admin` (locally http://localhost:5180/admin) and sign in with that key.
@@ -119,10 +120,11 @@ The rest of the copy (brand details, stats, services, co-founders, process, tech
   `CLIENT_ORIGIN` to your deployed frontend URL, set `TRUST_PROXY=1` if the host puts a proxy in
   front of the app, plus `VITE_API_BASE_URL` in the frontend to your
   deployed backend URL.
-- **Persistent storage:** leads and everything added in the admin page are JSON files. Most hosts wipe
-  the app folder on every redeploy, so attach a persistent disk and set `DATA_DIR` to it. To move to a
-  database later, only `backend/utils/leadsStore.js` and `contentStore.js` need to change.
-- **Analytics:** the site reports page views to Vercel Web Analytics. Turn it on once in the Vercel
-  project under **Analytics > Enable**. The Analytics button on `/admin` opens the results.
+- **Permanent storage (free):** messages, team, partners, testimonials and analytics are saved in MongoDB
+  when `MONGODB_URI` is set. Create a free M0 cluster at mongodb.com/atlas, allow access from anywhere
+  (`0.0.0.0/0`, since Render's free plan has no fixed address), and paste the connection string into
+  `MONGODB_URI`. Without it, data goes to files that most hosts wipe on every restart.
+- **Analytics:** built in and free, at `/admin#analytics`. The backend keeps daily totals only: no cookies
+  or IP addresses. Add `?utm_source=instagram` (or any name) to links you share to see which ones work.
 - **`/admin` route:** the static host must serve `index.html` for `/admin`. `vercel.json` (Vercel) and
   `public/_redirects` (Netlify) already do this.

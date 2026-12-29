@@ -1,5 +1,5 @@
 const crypto = require("crypto");
-const { createStore } = require("./jsonStore");
+const { createStore } = require("./store");
 
 // What the admin page can manage. Types: text (default), url, list (array of short strings).
 // frontend/src/admin/collections.js holds the matching form fields.
@@ -26,10 +26,10 @@ const COLLECTIONS = {
 };
 const MAX_ITEMS = 200;
 
-const store = createStore("content.json", {});
+const store = createStore("content", {});
 
-function readContent() {
-  const saved = store.read();
+async function readContent() {
+  const saved = await store.read();
   return Object.fromEntries(Object.keys(COLLECTIONS).map((key) => [key, saved[key] || []]));
 }
 
@@ -63,30 +63,32 @@ function validateItem(collection, body) {
   return { item, errors };
 }
 
-function addItem(collection, item) {
-  const content = readContent();
-  if (content[collection].length >= MAX_ITEMS) return null;
-  const saved = { id: crypto.randomUUID(), ...item };
-  content[collection].push(saved);
-  store.write(content);
-  return saved;
-}
+// These resolve to the saved entry (or true), or to false when nothing was changed
+const addItem = (collection, item) =>
+  store.update((content) => {
+    const list = (content[collection] ||= []);
+    if (list.length >= MAX_ITEMS) return false;
+    const saved = { id: crypto.randomUUID(), ...item };
+    list.push(saved);
+    return saved;
+  });
 
-function updateItem(collection, id, item) {
-  const content = readContent();
-  const index = content[collection].findIndex((entry) => entry.id === id);
-  if (index === -1) return null;
-  content[collection][index] = { id, ...item };
-  store.write(content);
-  return content[collection][index];
-}
+const updateItem = (collection, id, item) =>
+  store.update((content) => {
+    const list = content[collection] || [];
+    const index = list.findIndex((entry) => entry.id === id);
+    if (index === -1) return false;
+    list[index] = { id, ...item };
+    return list[index];
+  });
 
-function removeItem(collection, id) {
-  const content = readContent();
-  const kept = content[collection].filter((entry) => entry.id !== id);
-  if (kept.length === content[collection].length) return false;
-  store.write({ ...content, [collection]: kept });
-  return true;
-}
+const removeItem = (collection, id) =>
+  store.update((content) => {
+    const list = content[collection] || [];
+    const index = list.findIndex((entry) => entry.id === id);
+    if (index === -1) return false;
+    list.splice(index, 1);
+    return true;
+  });
 
 module.exports = { COLLECTIONS, readContent, validateItem, addItem, updateItem, removeItem };

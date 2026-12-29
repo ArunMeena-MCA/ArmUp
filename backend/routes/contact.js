@@ -60,27 +60,25 @@ router.post("/", contactLimiter, async (req, res) => {
       submittedAt: new Date().toISOString(),
     };
 
-    // Always persist locally first, so the lead is never lost even if email fails
-    saveLead(lead);
-
+    // Saving and emailing back each other up: the visitor only sees an error if both fail
+    let saved = true;
     try {
-      await sendLeadNotification(lead);
-    } catch (mailErr) {
-      console.error("Email notification failed (lead was still saved):", mailErr.message);
-      // Don't fail the whole request just because email delivery failed -
-      // the lead is safely stored and can be checked via the admin endpoint.
-      return res.status(200).json({
-        success: true,
-        message: SUCCESS_MESSAGE,
-        emailDelivered: false,
-      });
+      await saveLead(lead);
+    } catch (err) {
+      saved = false;
+      console.error("Lead could not be saved:", err.message);
     }
 
-    return res.status(200).json({
-      success: true,
-      message: SUCCESS_MESSAGE,
-      emailDelivered: true,
-    });
+    let emailDelivered = true;
+    try {
+      await sendLeadNotification(lead);
+    } catch (err) {
+      emailDelivered = false;
+      console.error(`Email notification failed (lead was ${saved ? "still" : "NOT"} saved):`, err.message);
+    }
+
+    if (!saved && !emailDelivered) throw new Error("Lead was neither saved nor emailed.");
+    return res.status(200).json({ success: true, message: SUCCESS_MESSAGE, emailDelivered });
   } catch (err) {
     console.error("Contact form error:", err);
     return res.status(500).json({ success: false, message: "Something went wrong. Please try again shortly." });

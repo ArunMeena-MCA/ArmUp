@@ -1,4 +1,5 @@
 const express = require("express");
+const asyncHandler = require("../middleware/asyncHandler");
 const requireAdmin = require("../middleware/requireAdmin");
 const { COLLECTIONS, readContent, validateItem, addItem, updateItem, removeItem } = require("../utils/contentStore");
 
@@ -6,9 +7,9 @@ const router = express.Router();
 const NOT_FOUND = { success: false, message: "That entry no longer exists." };
 
 // Public: the website loads team members, partners and testimonials from here
-router.get("/", (req, res) => {
-  res.status(200).json({ success: true, content: readContent() });
-});
+router.get("/", asyncHandler(async (req, res) => {
+  res.status(200).json({ success: true, content: await readContent() });
+}));
 
 // Everything below changes the site and needs the admin key
 router.use(requireAdmin);
@@ -27,20 +28,20 @@ function validate(req, res, next) {
   return next();
 }
 
-router.post("/:collection", validate, (req, res) => {
-  const item = addItem(req.params.collection, req.item);
+router.post("/:collection", validate, asyncHandler(async (req, res) => {
+  const item = await addItem(req.params.collection, req.item);
   if (!item) return res.status(409).json({ success: false, message: "This list is full. Delete an entry first." });
   return res.status(201).json({ success: true, item });
-});
+}));
 
-router.put("/:collection/:id", validate, (req, res) => {
-  const item = updateItem(req.params.collection, req.params.id, req.item);
+router.put("/:collection/:id", validate, asyncHandler(async (req, res) => {
+  const item = await updateItem(req.params.collection, req.params.id, req.item);
   return item ? res.status(200).json({ success: true, item }) : res.status(404).json(NOT_FOUND);
-});
+}));
 
-router.delete("/:collection/:id", (req, res) => {
-  const removed = removeItem(req.params.collection, req.params.id);
+router.delete("/:collection/:id", asyncHandler(async (req, res) => {
+  const removed = await removeItem(req.params.collection, req.params.id);
   return removed ? res.status(200).json({ success: true }) : res.status(404).json(NOT_FOUND);
-});
+}));
 
 module.exports = router;

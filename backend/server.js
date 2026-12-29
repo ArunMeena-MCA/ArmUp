@@ -7,6 +7,9 @@ const cors = require("cors");
 const contactRoute = require("./routes/contact");
 const leadsRoute = require("./routes/leads");
 const contentRoute = require("./routes/content");
+const analyticsRoute = require("./routes/analytics");
+const { allowedOrigins } = require("./config");
+const { flush } = require("./utils/analyticsStore");
 
 const app = express();
 const PORT = process.env.PORT || 5050;
@@ -16,11 +19,6 @@ const PORT = process.env.PORT || 5050;
 if (process.env.TRUST_PROXY) app.set("trust proxy", Number(process.env.TRUST_PROXY) || 1);
 app.disable("x-powered-by");
 app.set("query parser", false); // no route reads the query string
-
-// Allow the frontend origin(s) defined in .env, comma-separated
-const allowedOrigins = (process.env.CLIENT_ORIGIN || "http://localhost:5180")
-  .split(",")
-  .map((origin) => origin.trim());
 
 app.use(
   cors({
@@ -36,6 +34,7 @@ app.get("/api/health", (req, res) => {
 app.use("/api/contact", contactRoute);
 app.use("/api/leads", leadsRoute);
 app.use("/api/content", contentRoute);
+app.use("/api/analytics", analyticsRoute);
 
 // Fallback for unknown API routes
 app.use("/api", (req, res) => {
@@ -56,3 +55,12 @@ app.use((err, req, res, next) => {
 app.listen(PORT, () => {
   console.log(`Server running on http://localhost:${PORT}`);
 });
+
+// Hosts send SIGTERM before a restart: save the last few seconds of analytics first
+for (const signal of ["SIGTERM", "SIGINT"]) {
+  process.once(signal, () => {
+    flush()
+      .catch((err) => console.error("Analytics not saved on shutdown:", err.message))
+      .finally(() => process.exit(0));
+  });
+}

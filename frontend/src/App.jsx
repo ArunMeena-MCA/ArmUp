@@ -1,8 +1,9 @@
-import { Analytics } from "@vercel/analytics/react";
+import { useEffect } from "react";
 import { MotionConfig } from "framer-motion";
 import { useActiveSection } from "./hooks/useActiveSection";
 import { useSiteContent } from "./hooks/useSiteContent";
 import { useTheme } from "./hooks/useTheme";
+import { startTracking, trackSection } from "./lib/track";
 import AuroraBackground from "./components/AuroraBackground";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
@@ -22,6 +23,13 @@ export default function App() {
   const [theme, toggleTheme] = useTheme();
   const { members, partners, testimonials } = useSiteContent();
   const active = useActiveSection(partners.length + testimonials.length);
+
+  useEffect(startTracking, []);
+  useEffect(() => {
+    // a second on screen counts as read; scrolling straight past doesn't
+    const timer = setTimeout(() => trackSection(active), 1000);
+    return () => clearTimeout(timer);
+  }, [active]);
 
   return (
     <MotionConfig reducedMotion="user">
@@ -44,8 +52,6 @@ export default function App() {
       </main>
       <Footer />
       <WhatsAppButton active={active} />
-      {/* Page views for Vercel Web Analytics. Not on /admin, so our own visits there aren't counted. */}
-      <Analytics />
     </MotionConfig>
   );
 }

@@ -1,12 +1,8 @@
-const { createStore } = require("./jsonStore");
+const { createStore } = require("./store");
 
-const store = createStore("leads.json", []);
+const store = createStore("leads", []);
 
 const readLeads = () => store.read();
-
-function saveLead(lead) {
-  store.write([lead, ...store.read()]); // newest first
-  return lead;
-}
+const saveLead = (lead) => store.update((leads) => leads.unshift(lead)); // newest first
 
 module.exports = { readLeads, saveLead };

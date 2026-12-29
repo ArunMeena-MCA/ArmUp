@@ -1,4 +1,4 @@
-const API_BASE = import.meta.env.VITE_API_BASE_URL || "http://localhost:5050";
+export const API_BASE = import.meta.env.VITE_API_BASE_URL || "http://localhost:5050";
 
 // Calls the backend and returns its JSON. On failure it throws an Error with:
 //   status  - HTTP status (undefined when the server was unreachable)
